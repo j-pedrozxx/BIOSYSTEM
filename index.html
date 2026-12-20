@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b12">
+  <meta name="description" content="BIO-SYSTEM — sistema pessoal de evolução acadêmica em Biomedicina para Yasmim.">
+  <title>BIO-SYSTEM // YASMIM BIOMEDICINA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Bio-System início">
+        <span class="brand-mark">B</span>
+        <span>BIO<span class="cyan">SYSTEM</span><small>BIOMEDICINA · YASMIM</small></span>
+      </a>
+      <div class="top-status"><span class="pulse"></span><span id="system-clock">LAB ONLINE</span></div>
+      <div class="audio-controls">
+        <label class="toggle-label"><input type="checkbox" id="voice-toggle" checked><span>VOICE</span></label>
+        <label class="volume-label" title="Volume dos efeitos"><span>SFX</span><input id="sfx-volume" type="range" min="0" max="100" value="35"></label>
+        <button class="icon-button" id="daily-report-btn" title="Ouvir relatório do dia">RELATÓRIO</button>
+        <button class="icon-button" id="open-profile-modal" title="Editar perfil e diretriz">PERFIL</button>
+        <button class="icon-button" id="test-voice" title="Testar voz">◖))</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-grid">
+        <article class="panel player-panel">
+          <div class="panel-kicker">01 // RESEARCHER STATUS</div>
+          <div class="player-identity">
+            <div class="avatar" aria-hidden="true"><span>Y</span><i></i></div>
+            <div class="identity-copy">
+              <div class="eyebrow">REGISTERED BIOMEDICAL PLAYER</div>
+              <h1 id="player-name">YASMIM</h1>
+              <p id="player-title">BIOMEDICINA · LABORATÓRIO &amp; CLÍNICA</p>
+              <div class="rank-line">
+                <span class="rank-badge" id="rank">E</span>
+                <span id="level-label">LEVEL 1</span>
+                <span class="dot-separator">•</span>
+                <span id="gold-label">0 GOLD</span>
+                <span class="dot-separator">•</span>
+                <span id="hours-badge" class="lock-pill">0.0h TOTAL</span>
+              </div>
+            </div>
+          </div>
+          <div class="xp-block">
+            <div class="bar-heading"><span>EXPERIENCE POINTS</span><strong id="xp-label">0 / 500 XP</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="xp-bar"></div><div class="progress-glow" id="xp-glow"></div></div>
+            <div class="bar-foot"><span id="xp-next">500 XP TO NEXT LEVEL</span><span id="xp-percent">0%</span></div>
+          </div>
+          <div class="player-meta">
+            <div><span>SEMESTER / TRACK</span><strong id="semester-label">GRADUAÇÃO BIOMED</strong></div>
+            <div><span>ACTIVE STREAK</span><strong id="streak-label">0 DAYS</strong></div>
+            <div><span>LOGS DONE</span><strong id="missions-label">0</strong></div>
+          </div>
+        </article>
+
+        <article class="panel objective-panel">
+          <div class="panel-kicker">02 // PRIMARY DIRECTIVE</div>
+          <div class="directive-icon">⚚</div>
+          <div class="eyebrow">MAIN QUEST · BIOMEDICINA</div>
+          <h2>DOMINAR A BANCADA<br><span class="cyan">E A CIÊNCIA CLÍNICA.</span></h2>
+          <p id="main-directive-copy">Liberdade total para cadastrar cadeiras, conteúdos, horas de estudo, estágios, bancada e metas acadêmicas.</p>
+          <div class="objective-stats">
+            <div><strong id="hero-chairs">0</strong><span>CADEIRAS</span></div>
+            <div><strong id="hero-topics">0</strong><span>CONTEÚDOS</span></div>
+            <div><strong id="hero-hours">0h</strong><span>HORAS LOGADAS</span></div>
+          </div>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="Navegação principal">
+        <button class="tab active" data-view="overview">OVERVIEW</button>
+        <button class="tab" data-view="cadeiras">CADEIRAS &amp; HORAS</button>
+        <button class="tab" data-view="quests">QUESTS &amp; FOCO</button>
+        <button class="tab" data-view="extras">EXTRAS</button>
+        <button class="tab" data-view="equipment">EQUIPMENT</button>
+        <button class="tab" data-view="history">HISTORY</button>
+        <button class="tab" data-view="rewards">REWARD SHOP</button>
+        <button class="tab" data-view="goals">METAS &amp; PLANO</button>
+      </nav>
+
+      <!-- OVERVIEW -->
+      <section class="view active" id="view-overview">
+        <div class="section-heading"><div><div class="panel-kicker">03 // SCIENTIFIC ATTRIBUTES</div><h2>RESEARCHER <span class="cyan">ATTRIBUTES</span></h2></div><span class="section-note">AUTO-LEVELING ENABLED</span></div>
+        <div class="attributes-grid">
+          <article class="panel attribute-card"><div class="attribute-top"><span>INT</span><b id="int-value">1</b></div><h3>INTELLIGENCE</h3><p>Bioquímica, fisiologia, imunologia, microbiologia e bases teóricas.</p><div class="mini-track"><i id="int-bar"></i></div></article>
+          <article class="panel attribute-card"><div class="attribute-top"><span>LAB</span><b id="lab-value">1</b></div><h3>LABORATORY</h3><p>Bancada, pipetagem, colorações, hematologia, análises clínicas e prática.</p><div class="mini-track"><i id="lab-bar"></i></div></article>
+          <article class="panel attribute-card"><div class="attribute-top"><span>AGI</span><b id="agi-value">1</b></div><h3>AGILITY</h3><p>Execução, Pomodoro, precisão em protocolos e entrega de relatórios.</p><div class="mini-track"><i id="agi-bar"></i></div></article>
+          <article class="panel attribute-card"><div class="attribute-top"><span>PER</span><b id="per-value">1</b></div><h3>PERCEPTION</h3><p>Microscopia, leitura de lâminas, análise de casos e criatividade.</p><div class="mini-track"><i id="per-bar"></i></div></article>
+          <article class="panel attribute-card"><div class="attribute-top"><span>WIS</span><b id="wis-value">1</b></div><h3>WISDOM</h3><p>Revisão espaçada, biossegurança, ética e consistência.</p><div class="mini-track"><i id="wis-bar"></i></div></article>
+          <article class="panel radar-panel"><div><h3>ATTRIBUTE BALANCE</h3><p>Distribuição da evolução em Biomedicina</p></div><canvas id="radar-chart" width="280" height="210" aria-label="Gráfico de atributos"></canvas></article>
+        </div>
+
+        <div class="two-column section-gap">
+          <article class="panel">
+            <div class="panel-heading"><div><div class="panel-kicker">04 // DAILY DIRECTIVES</div><h2>DAILY <span class="cyan">QUESTS</span></h2></div><button class="text-button" data-goto="quests">VIEW ALL ↗</button></div>
+            <div id="daily-quest-preview" class="quest-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><div class="panel-kicker">05 // TELEMETRY</div><h2>ACADEMIC <span class="cyan">TELEMETRY</span></h2></div><button class="text-button" id="next-day-btn">SIMULAR PRÓXIMO DIA ↻</button></div>
+            <div class="metric-row"><span>FOCUS TIME (7D)</span><strong id="week-minutes">0 min</strong></div>
+            <div class="metric-row"><span>XP EARNED (7D)</span><strong id="week-xp">0 XP</strong></div>
+            <div class="metric-row"><span>QUEST COMPLETION</span><strong id="week-completion">0%</strong></div>
+            <div class="metric-row"><span>EQUIPAMENTOS ATIVOS</span><strong id="active-equip-count">0 / 5</strong></div>
+            <div class="metric-row"><span>CARGA HORÁRIA META</span><strong id="hours-progress-label">0%</strong></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CADEIRAS & CONTEÚDOS (LIBERDADE TOTAL) -->
+      <section class="view" id="view-cadeiras">
+        <div class="section-heading">
+          <div><div class="panel-kicker">06 // CURRICULUM &amp; HOURS</div><h2>CADEIRAS, <span class="cyan">CONTEÚDOS &amp; HORAS</span></h2></div>
+          <span class="section-note">LIBERDADE COMPLETA</span>
+        </div>
+
+        <article class="panel" style="margin-bottom:16px">
+          <div class="panel-kicker">NOVA CADEIRA / DISCIPLINA</div>
+          <h3>CADASTRAR CADEIRA</h3>
+          <form id="chair-form" class="chair-form">
+            <input id="chair-name" type="text" maxlength="70" placeholder="Ex.: Hematologia Clínica, Imunologia, Microbiologia..." required>
+            <select id="chair-area">
+              <option value="analises">Análises Clínicas</option>
+              <option value="micro">Microbiologia &amp; Imuno</option>
+              <option value="bioquim">Bioquímica &amp; Metab.</option>
+              <option value="anat">Anatomia &amp; Histologia</option>
+              <option value="estagio">Estágio / Bancada</option>
+              <option value="pesquisa">Pesquisa / TCC</option>
+            </select>
+            <input id="chair-target-hours" type="number" min="1" max="1000" value="60" placeholder="Meta (h)" title="Meta de horas da cadeira">
+            <button class="primary-button" type="submit">ADICIONAR CADEIRA +</button>
+          </form>
+        </article>
+
+        <div id="chairs-grid" class="chair-grid"></div>
+
+        <article class="panel section-gap">
+          <div class="panel-kicker">REGISTRO LIVRE DE HORAS E CONTEÚDO</div>
+          <h3>LANÇAR HORAS / CONTEÚDO ESTUDADO</h3>
+          <form id="topic-log-form" class="topic-form">
+            <div>
+              <label class="field-label" for="topic-chair-select">CADEIRA</label>
+              <select id="topic-chair-select"></select>
+            </div>
+            <div>
+              <label class="field-label" for="topic-title">CONTEÚDO / ASSUNTO</label>
+              <input id="topic-title" type="text" maxlength="100" placeholder="Ex.: Hemograma completo, Cascata de coagulação..." required>
+            </div>
+            <div>
+              <label class="field-label" for="topic-hours">HORAS (ex.: 1.5)</label>
+              <input id="topic-hours" type="number" step="0.25" min="0.25" max="40" value="1" required>
+            </div>
+            <div>
+              <label class="field-label" for="topic-type">MODALIDADE</label>
+              <select id="topic-type">
+                <option value="teoria">Teoria (INT)</option>
+                <option value="pratica">Bancada / Prática (LAB)</option>
+                <option value="revisao">Revisão / Questões (WIS)</option>
+                <option value="microscopia">Lâminas / Casos (PER)</option>
+              </select>
+            </div>
+            <div class="topic-submit">
+              <button class="primary-button" type="submit">LANÇAR HORAS +</button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <!-- QUESTS & FOCO -->
+      <section class="view" id="view-quests">
+        <div class="section-heading"><div><div class="panel-kicker">07 // MISSION CONTROL</div><h2>QUEST <span class="cyan">CENTER</span></h2></div><span class="section-note" id="quest-date"></span></div>
+        <div class="two-column">
+          <article class="panel">
+            <div class="panel-heading"><div><div class="panel-kicker">RECURRING OBJECTIVES</div><h2>DAILY MISSIONS</h2></div><span class="tiny-tag">RESET DAILY</span></div>
+            <div id="daily-quest-list" class="quest-list"></div>
+            <form id="new-quest-form" class="inline-form">
+              <input id="new-quest-title" type="text" maxlength="65" placeholder="Nova missão diária (ex.: Revisar lâminas)..." required>
+              <select id="new-quest-category"><option value="study">Teoria</option><option value="lab">Bancada</option><option value="reading">Artigos</option><option value="personal">Rotina</option></select>
+              <button class="primary-button" type="submit">ADD QUEST +</button>
+            </form>
+          </article>
+          <article class="panel focus-panel">
+            <div class="panel-kicker">FOCUS PROTOCOL // SESSION LOGGER</div>
+            <h2>INITIATE <span class="cyan">FOCUS</span></h2>
+            <label class="field-label" for="session-category">DOMAIN</label>
+            <select id="session-category">
+              <option value="study">BIOMEDICINA / TEORIA</option>
+              <option value="lab">BANCADA / LABORATÓRIO</option>
+              <option value="reading">ARTIGOS / ATLAS</option>
+              <option value="personal">RESUMOS / FLASHCARDS</option>
+            </select>
+            <label class="field-label" for="session-topic">TOPIC / ACTION</label>
+            <input id="session-topic" type="text" maxlength="90" placeholder="Ex.: Microbiologia — bactérias Gram+">
+            <div class="timer-display"><span id="timer-minutes">25</span><small>:</small><span id="timer-seconds">00</span></div>
+            <div class="timer-mode"><button class="mode-button active" data-minutes="25">POMODORO 25</button><button class="mode-button" data-minutes="50">DEEP WORK 50</button><button class="mode-button" data-minutes="custom">CUSTOM</button></div>
+            <div id="custom-duration-wrap" class="custom-duration hidden"><input id="custom-duration" type="number" min="1" max="240" value="40"><span>MINUTES</span></div>
+            <div class="timer-actions"><button class="primary-button" id="timer-start">START SESSION</button><button class="secondary-button" id="timer-pause" disabled>PAUSE</button><button class="ghost-button" id="timer-reset">RESET</button></div>
+            <div class="manual-log"><span>OR LOG A COMPLETED SESSION</span><button class="text-button" id="manual-log-button">+ LOG SESSION</button></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- EXTRAS -->
+      <section class="view" id="view-extras">
+        <div class="section-heading"><div><div class="panel-kicker">08 // UNPLANNED MASTERY</div><h2>ATIVIDADES <span class="cyan">EXTRAS</span></h2></div><span class="section-note">CONTROLE POR SELETOR</span></div>
+        <article class="panel">
+          <p class="fine-print" style="margin-top:0;margin-bottom:16px">Registre atividades fora da grade (artigo científico extra, seminário, congresso, idioma, treino, leitura) usando seletores rápidos.</p>
+          <form id="extra-form" class="extra-form">
+            <div>
+              <label class="field-label" for="extra-category">CATEGORIA</label>
+              <select id="extra-category">
+                <option value="artigo">Leitura de Artigo Científico</option>
+                <option value="idioma">Inglês Técnico / Idioma</option>
+                <option value="caso">Estudo de Caso Clínico</option>
+                <option value="saude">Saúde / Treino Físico</option>
+                <option value="hobby">Hobby / Criatividade</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="extra-measure">NÍVEL / MEDIDA</label>
+              <select id="extra-measure"></select>
+            </div>
+            <div>
+              <label class="field-label" for="extra-minutes">TEMPO</label>
+              <select id="extra-minutes">
+                <option value="15">15 MIN</option>
+                <option value="30" selected>30 MIN</option>
+                <option value="45">45 MIN</option>
+                <option value="60">60 MIN</option>
+                <option value="90">90 MIN</option>
+              </select>
+            </div>
+            <div class="extra-submit"><button class="primary-button" type="submit">REGISTRAR EXTRA +</button></div>
+          </form>
+        </article>
+      </section>
+
+      <!-- EQUIPMENT -->
+      <section class="view" id="view-equipment">
+        <div class="section-heading"><div><div class="panel-kicker">09 // LAB BUFFS</div><h2>EQUIPAMENTOS <span class="cyan">CONQUISTÁVEIS</span></h2></div><span class="section-note">DESBLOQUEIO POR STREAK</span></div>
+        <div class="reward-grid" id="equipment-grid"></div>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="view" id="view-history">
+        <div class="section-heading"><div><div class="panel-kicker">10 // ACTIVITY RECORD</div><h2>MISSION <span class="cyan">HISTORY</span></h2></div><button class="text-button" id="export-data">EXPORT JSON ↓</button></div>
+        <article class="panel">
+          <div class="history-filters"><input id="history-search" placeholder="Buscar cadeira ou conteúdo..."><select id="history-filter"><option value="all">Todos</option><option value="study">Teoria</option><option value="lab">Bancada</option><option value="reading">Artigos</option><option value="personal">Rotina</option><option value="extra">Extras</option><option value="reward">Resgates</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>DATE</th><th>ACTIVITY</th><th>DOMAIN</th><th>TIME</th><th>XP</th><th>GOLD</th></tr></thead><tbody id="history-table"></tbody></table></div>
+          <div id="history-empty" class="empty-state">Nenhum registro ainda. Adicione uma cadeira ou inicie uma sessão.</div>
+        </article>
+      </section>
+
+      <!-- REWARD SHOP -->
+      <section class="view" id="view-rewards">
+        <div class="section-heading"><div><div class="panel-kicker">11 // EXCHANGE TERMINAL</div><h2>REWARD <span class="cyan">SHOP</span></h2></div><div class="gold-balance"><span>YOUR BALANCE</span><strong id="shop-gold">0 GOLD</strong></div></div>
+        <div class="reward-grid" id="reward-shop"></div>
+        <article class="panel reward-add"><h3>CREATE YOUR OWN REWARD</h3><form id="reward-form" class="inline-form"><input id="reward-name" placeholder="Ex.: Café especial após prova" maxlength="55" required><input id="reward-cost" type="number" min="1" max="100000" placeholder="Gold necessário" required><button class="primary-button">CREATE REWARD +</button></form></article>
+      </section>
+
+      <!-- METAS & PLANO -->
+      <section class="view" id="view-goals">
+        <div class="section-heading"><div><div class="panel-kicker">12 // ACADEMIC ROADMAP</div><h2>METAS &amp; <span class="cyan">CARGA HORÁRIA</span></h2></div><span class="section-note">EDITÁVEL A QUALQUER MOMENTO</span></div>
+        <div class="goal-grid" id="goal-grid"></div>
+        <article class="panel goal-editor">
+          <div class="panel-kicker">CONFIGURATION</div>
+          <h3>ATUALIZAR METAS DE BIOMEDICINA</h3>
+          <form id="goal-form" class="goal-form">
+            <label>Meta de horas no semestre<input id="target-hours" type="number" min="1" value="300"></label>
+            <label>Meta de conteúdos concluídos<input id="target-topics" type="number" min="1" value="40"></label>
+            <label>Semestre / Período atual<input id="target-semester" type="text" value="GRADUAÇÃO BIOMED"></label>
+            <label>Foco principal (ex.: Análises Clínicas)<input id="target-focus" type="text" value="Bancada &amp; Diagnóstico"></label>
+            <button class="primary-button" type="submit">SALVAR METAS</button>
+          </form>
+        </article>
+      </section>
+    </main>
+
+    <footer><span>BIO-SYSTEM // YASMIM BIOMEDICINA</span><span>YOUR LAB. YOUR REAL PROGRESSION.</span><span id="save-status">LOCAL SAVE ACTIVE</span></footer>
+  </div>
+
+  <!-- Reward Modal -->
+  <div class="modal-backdrop hidden" id="reward-modal" role="dialog" aria-modal="true">
+    <article class="reward-modal panel">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">×</button>
+      <div class="modal-symbol">⚚</div><div class="panel-kicker">SYSTEM NOTIFICATION // LOG CLEARED</div>
+      <h2>MISSION <span class="gold">COMPLETE</span></h2>
+      <p id="reward-summary" class="reward-summary"></p>
+      <div class="reward-gains"><div><strong id="reward-xp">+0 XP</strong><span>EXPERIENCE</span></div><div><strong id="reward-attribute">+0 INT</strong><span>ATTRIBUTE</span></div><div><strong id="reward-gold">+0 GOLD</strong><span>CREDITS</span></div></div>
+      <div class="insight-box"><span>SCIENTIFIC APPLICATION</span><p id="reward-insight"></p></div>
+      <div class="insight-box next-step"><span>NEXT MICRO-QUEST</span><p id="reward-next"></p></div>
+      <div class="modal-actions"><button class="primary-button" id="modal-continue">CONTINUE</button><button class="secondary-button" id="modal-chain">GO TO CADEIRAS</button></div>
+    </article>
+  </div>
+
+  <!-- Profile Modal (Liberdade total) -->
+  <div class="modal-backdrop hidden" id="profile-modal" role="dialog" aria-modal="true">
+    <article class="reward-modal panel">
+      <button class="modal-close" id="prof-close" aria-label="Fechar">×</button>
+      <div class="panel-kicker">PROFILE CALIBRATION</div>
+      <h2>EDITAR <span class="cyan">PERFIL</span></h2>
+      <form id="profile-form" class="goal-form">
+        <label>Nome<input id="prof-name" type="text" required></label>
+        <label>Título / Especialidade<input id="prof-title" type="text" required></label>
+        <label style="grid-column:1/-1">Diretriz principal<input id="prof-directive" type="text" required></label>
+        <button class="primary-button" type="submit">SALVAR PERFIL</button>
+      </form>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
